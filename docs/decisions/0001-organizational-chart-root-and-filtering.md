@@ -70,7 +70,7 @@ The view used is `HumanResources.vEmployeeOrganizationChart`. The employee relat
 - Validate the behavior of the path when intermediate nodes are filtered out.
 
 ---
-# Español
+# Espanol
 # ADR-001: Raiz sintetica y comportamiento de filtros en el organigrama
 
 - **Estado:** Aceptada
