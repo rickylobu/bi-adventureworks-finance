@@ -1,3 +1,76 @@
+# ADR-001: Synthetic Root and Filter Behavior in the Organizational Chart
+
+**English** | [Espanol](#espanol)
+
+- **Status:** Accepted
+- **Date:** 2026-12-12
+- **Scope:** `HumanResources.vEmployeeOrganizationChart` view and organizational chart visual
+
+## Context
+
+The AdventureWorks employee hierarchy is represented by `OrganizationNode`, a column based on `hierarchyid`. The root record of the organizational chart has no direct parent, and there may be more than one top-level node if the hierarchical data is interpreted strictly.
+
+When incorporating this view into Power BI, this structure can result in:
+
+- multiple visible roots;
+- incomplete paths when applying filters or slicers by department or direct manager;
+- ambiguous relationships between the top level and the rest of the employees.
+
+The view must support an organizational chart visual where the CEO is the sole visible root element, while ensuring that employees maintain a parent-child relationship that is functional for Power BI.
+
+## Decision
+
+A synthetic row is created with `EmployeeID = 0` and `OrganizationNode = '/'`, labeled as `Adventure Works`. This row serves as a presentation root and does not represent an actual employee.
+
+The view links the employee with `EmployeeID = 1` to this synthetic node, designating them as the CEO. Other employees retain their `ManagerEmployeeID`—or, in the context of the model used, their immediate predecessor within the `OrganizationNode` hierarchy.
+
+The synthetic root also provides a stable identifier to replace the CEO’s null parent, preventing department-based filters from inadvertently removing the primary trunk of the organizational chart.
+
+## Considerations for Filters
+
+The organizational chart is protected against issues arising from local filters through the following rules:
+
+- Department filters apply to the visible employees;
+- The synthetic node remains available as a root context;
+- The visual component must not interpret isolated hierarchical levels as new, independent trunks. - If it is necessary to hide the synthetic root in a view or measure, it can be identified by `EmployeeID = 0`.
+
+When a filter removes the CEO or an intermediate supervisor, the hierarchical model may continue to show an incomplete path. This behavior is consistent with data filtering and is not corrected by silently overriding the filters. The report should display a note or status indicator whenever the filtered context does not preserve a complete organizational chart.
+
+## Consequences
+
+### Positive
+
+- There is a single visible root;
+- The CEO is shown as a subordinate of "Adventure Works";
+- The structure can be used as organizational chart data in Power BI;
+- The table includes separate fields for employee, parent, manager, department, and level.
+
+### Risks and Mitigations
+
+- `EmployeeID = 0` does not correspond to a real entity: document this and exclude it from human resources metrics.
+- The parent-child link may be broken if intermediate employees are filtered out: retain the synthetic root and display a warning in the report.
+- The hierarchical path may depend on the current content of `OrganizationNode`: validate the continuity of the chain before publishing.
+
+## Assumptions
+
+- The employee with ID 1 is assumed to be Ken Sanchez, holding the highest visible authority.
+- The departments in the report correspond to the active history in `EmployeeDepartmentHistory`.
+- The organizational chart uses the synthetic hierarchy for presentation purposes, not as transactional data.
+
+## Associated Implementation
+
+The view used is `HumanResources.vEmployeeOrganizationChart`. The employee relationship is based on `OrganizationNode.GetAncestor(1)`, and the synthetic root relationship is managed within the view.
+
+## Pending Validation
+
+- Confirm the complete visualization when no filters are applied;
+- Test slicers by department;
+- Test filters by direct manager;
+- Verify that `EmployeeID = 0` does not appear in workforce KPIs;
+- Validate the behavior of the path when intermediate nodes are filtered out.
+
+---
+# Español
 # ADR-001: Raiz sintetica y comportamiento de filtros en el organigrama
 
 - **Estado:** Aceptada
