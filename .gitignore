@@ -89,3 +89,8 @@ Desktop.ini
 *.temp
 *.swp
 *~
+# ====================
+# Node (portfolio site)
+# ====================
+
+node_modules/

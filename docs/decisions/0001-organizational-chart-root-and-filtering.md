@@ -32,7 +32,8 @@ The organizational chart is protected against issues arising from local filters 
 
 - Department filters apply to the visible employees;
 - The synthetic node remains available as a root context;
-- The visual component must not interpret isolated hierarchical levels as new, independent trunks. - If it is necessary to hide the synthetic root in a view or measure, it can be identified by `EmployeeID = 0`.
+- The visual component must not interpret isolated hierarchical levels as new, independent trunks.
+- If it is necessary to hide the synthetic root in a view or measure, it can be identified by `EmployeeID = 0`.
 
 When a filter removes the CEO or an intermediate supervisor, the hierarchical model may continue to show an incomplete path. This behavior is consistent with data filtering and is not corrected by silently overriding the filters. The report should display a note or status indicator whenever the filtered context does not preserve a complete organizational chart.
 
@@ -70,7 +71,9 @@ The view used is `HumanResources.vEmployeeOrganizationChart`. The employee relat
 - Validate the behavior of the path when intermediate nodes are filtered out.
 
 ---
+
 # Espanol
+
 # ADR-001: Raiz sintetica y comportamiento de filtros en el organigrama
 
 - **Estado:** Aceptada

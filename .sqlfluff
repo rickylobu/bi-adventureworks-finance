@@ -1,0 +1,8 @@
+[sqlfluff]
+dialect = tsql
+max_line_length = 120
+# Source databases use PascalCase identifiers.
+exclude_rules = capitalisation.identifiers
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
