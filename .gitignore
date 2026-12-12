@@ -1,0 +1,91 @@
+# ====================
+# Power BI / PBIP
+# ====================
+
+# Local caches and machine-specific settings must not be shared.
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/*.abf
+**/*.pbix
+**/*.pbit
+**/*.pbix.tmp
+
+# Keep portable PBIP files and report definitions in source control.
+# !**/*.pbip
+# !**/*.TMDL
+# !**/*.pbir
+
+# ====================
+# Python
+# ====================
+
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Packaging and build output
+build/
+dist/
+*.egg-info/
+
+# ====================
+# Environment and secrets
+# ====================
+
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+secrets/
+secrets.*
+
+# ====================
+# SQL Server local data
+# ====================
+
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+
+# ====================
+# Editors and operating systems
+# ====================
+
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ====================
+# Logs and temporary files
+# ====================
+
+*.log
+*.tmp
+*.temp
+*.swp
+*~
