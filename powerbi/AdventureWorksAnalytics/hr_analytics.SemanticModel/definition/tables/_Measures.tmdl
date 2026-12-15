@@ -1,0 +1,94 @@
+table _Measures
+	lineageTag: 23e024ff-4448-4981-b45d-81162d93e4ba
+
+	measure 'Total Employees' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(
+			        DimEmployee[EmployeeID]
+			    ),
+			    DimEmployee[IsRealEmployee] = TRUE()
+			)
+		formatString: 0
+		lineageTag: e8c4eec0-2c0e-45c6-93c5-db29de82b9b1
+
+	measure 'Active Employees' =
+			
+			CALCULATE(
+			    [Total Employees],
+			    DimEmployee[IsActive] = TRUE()
+			)
+		formatString: 0
+		lineageTag: fc449c64-1b73-4424-9b96-4b31e95ee225
+
+	measure 'Former Employees' =
+			
+			CALCULATE(
+			    [Total Employees],
+			    DimEmployee[IsActive] = FALSE()
+			)
+		formatString: 0
+		lineageTag: 5a42c2fe-0032-4b81-ab3a-39f5aed1767c
+
+	measure 'Total Managers' =
+			
+			CALCULATE(
+			    [Total Employees],
+			    DimEmployee[IsManager] = TRUE()
+			)
+		formatString: 0
+		lineageTag: 5f5fb267-c19f-4de6-93a5-f0e51ed4d0eb
+
+	measure 'Employees Without Original Manager' =
+			
+			CALCULATE(
+			    [Total Employees],
+			    ISBLANK(
+			        DimEmployee[OriginalManagerEmployeeID]
+			    )
+			)
+		formatString: 0
+		lineageTag: c4ec753c-1c95-4afd-a048-9df92cca96b4
+
+	measure 'Employees Reassigned to CEO' =
+			
+			CALCULATE(
+			    [Total Employees],
+			    DimEmployee[ManagerRelationshipType]
+			        = "Reassigned to CEO"
+			)
+		formatString: 0
+		lineageTag: 72547558-3449-4707-85e8-c84ddf1fedf6
+
+	measure 'Active Employee %' =
+			
+			DIVIDE(
+			    [Active Employees],
+			    [Total Employees],
+			    0
+			)
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 3b275a04-bd3b-404b-99f7-abfac8c5c5b6
+
+	column Placeholder
+		lineageTag: b5f5cdc7-e274-4e79-90fb-8f49ebcd6929
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Placeholder",
+				    STRING,
+				    {
+				        {"HR"}
+				    }
+				)
+
+	annotation PBI_Id = 5a266a4b12e04b318ac81d1805180480
+

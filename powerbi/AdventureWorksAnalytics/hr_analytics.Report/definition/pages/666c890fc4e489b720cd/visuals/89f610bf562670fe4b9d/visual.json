@@ -1,0 +1,740 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "89f610bf562670fe4b9d",
+  "position": {
+    "x": 9.3779255138728725,
+    "y": 14.066888270809308,
+    "z": 0,
+    "height": 1050.3276575537616,
+    "width": 1910.7523234515977,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "DepartmentID"
+                }
+              },
+              "queryRef": "CountNonNull(DimEmployee.DepartmentID)",
+              "nativeQueryRef": "DepartmentID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "Department"
+                }
+              },
+              "queryRef": "DimEmployee.Department",
+              "nativeQueryRef": "Department"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DimEmployee"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "DepartmentStartDate"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Año"
+                }
+              },
+              "queryRef": "DimEmployee.DepartmentStartDate.Variation.Jerarquía de fechas.Año",
+              "nativeQueryRef": "DepartmentStartDate Año"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DimEmployee"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "DepartmentStartDate"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Trimestre"
+                }
+              },
+              "queryRef": "DimEmployee.DepartmentStartDate.Variation.Jerarquía de fechas.Trimestre",
+              "nativeQueryRef": "DepartmentStartDate Trimestre"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DimEmployee"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "DepartmentStartDate"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Mes"
+                }
+              },
+              "queryRef": "DimEmployee.DepartmentStartDate.Variation.Jerarquía de fechas.Mes",
+              "nativeQueryRef": "DepartmentStartDate Mes"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DimEmployee"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "DepartmentStartDate"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Día"
+                }
+              },
+              "queryRef": "DimEmployee.DepartmentStartDate.Variation.Jerarquía de fechas.Día",
+              "nativeQueryRef": "DepartmentStartDate Día"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "EmployeeID"
+                }
+              },
+              "queryRef": "CountNonNull(DimEmployee.EmployeeID)",
+              "nativeQueryRef": "EmployeeID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "EmployeeName"
+                }
+              },
+              "queryRef": "DimEmployee.EmployeeName",
+              "nativeQueryRef": "EmployeeName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "FirstName"
+                }
+              },
+              "queryRef": "DimEmployee.FirstName",
+              "nativeQueryRef": "FirstName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "IsActive"
+                }
+              },
+              "queryRef": "DimEmployee.IsActive",
+              "nativeQueryRef": "IsActive"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "IsManager"
+                }
+              },
+              "queryRef": "DimEmployee.IsManager",
+              "nativeQueryRef": "IsManager"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "IsRealEmployee"
+                }
+              },
+              "queryRef": "DimEmployee.IsRealEmployee",
+              "nativeQueryRef": "IsRealEmployee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "JobTitle"
+                }
+              },
+              "queryRef": "DimEmployee.JobTitle",
+              "nativeQueryRef": "JobTitle"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "LastName"
+                }
+              },
+              "queryRef": "DimEmployee.LastName",
+              "nativeQueryRef": "LastName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "ManagerJobTitle"
+                }
+              },
+              "queryRef": "DimEmployee.ManagerJobTitle",
+              "nativeQueryRef": "ManagerJobTitle"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "ManagerEmployeeID"
+                }
+              },
+              "queryRef": "CountNonNull(DimEmployee.ManagerEmployeeID)",
+              "nativeQueryRef": "ManagerEmployeeID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "ManagerRelationshipType"
+                }
+              },
+              "queryRef": "DimEmployee.ManagerRelationshipType",
+              "nativeQueryRef": "ManagerRelationshipType"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "OrganizationLevel"
+                }
+              },
+              "queryRef": "Sum(DimEmployee.OrganizationLevel)",
+              "nativeQueryRef": "OrganizationLevel"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "ManagerName"
+                }
+              },
+              "queryRef": "DimEmployee.ManagerName",
+              "nativeQueryRef": "ManagerName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "OrganizationNode"
+                }
+              },
+              "queryRef": "DimEmployee.OrganizationNode",
+              "nativeQueryRef": "OrganizationNode"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "OriginalManagerEmployeeID"
+                }
+              },
+              "queryRef": "CountNonNull(DimEmployee.OriginalManagerEmployeeID)",
+              "nativeQueryRef": "OriginalManagerEmployeeID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "ParentEmployeeID"
+                }
+              },
+              "queryRef": "CountNonNull(DimEmployee.ParentEmployeeID)",
+              "nativeQueryRef": "ParentEmployeeID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "EmployeePath"
+                }
+              },
+              "queryRef": "DimEmployee.EmployeePath",
+              "nativeQueryRef": "EmployeePath"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEmployee"
+                    }
+                  },
+                  "Property": "HierarchyDepth"
+                }
+              },
+              "queryRef": "Sum(DimEmployee.HierarchyDepth)",
+              "nativeQueryRef": "HierarchyDepth"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "DimEmployee"
+                      }
+                    },
+                    "Property": "ManagerEmployeeID"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "47f6461f3bb034b43be8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "Department"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "be60f6914355d1aeda9a",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "DimEmployee"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "DepartmentStartDate"
+                  }
+                },
+                "Hierarchy": "Jerarquía de fechas"
+              }
+            },
+            "Level": "Año"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b206072a036dc1eb9c3b",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "DimEmployee"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "DepartmentStartDate"
+                  }
+                },
+                "Hierarchy": "Jerarquía de fechas"
+              }
+            },
+            "Level": "Trimestre"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "03665533e421685a3150",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "DimEmployee"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "DepartmentStartDate"
+                  }
+                },
+                "Hierarchy": "Jerarquía de fechas"
+              }
+            },
+            "Level": "Mes"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d6c187b78974387bcc58",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "DimEmployee"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "DepartmentStartDate"
+                  }
+                },
+                "Hierarchy": "Jerarquía de fechas"
+              }
+            },
+            "Level": "Día"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6380f26d385391f68b45",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "EmployeeName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1ae065f5ac9b36c2d990",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "FirstName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d443c5b2d919445de878",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "IsActive"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "691b93eb0e66b73aa2ef",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "IsManager"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9ed9869d63a5e1b65f5b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "IsRealEmployee"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b6386a9d6c1911478ced",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "JobTitle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "040be038bed19012cd68",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "LastName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dba94eabea65335dc5ed",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "ManagerJobTitle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8b3d374d4dbd4b56bb35",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "ManagerRelationshipType"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6bd70b835ba6f51c1e4a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "ManagerName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "be30daf47a97a4ad7b08",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "OrganizationNode"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7e73d3157a55e37f17aa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "EmployeePath"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e825dd2682935876d384",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "DepartmentID"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4d2c39404f34b895e433",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "EmployeeID"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

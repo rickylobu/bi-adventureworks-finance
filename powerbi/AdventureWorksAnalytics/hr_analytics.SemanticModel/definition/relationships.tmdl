@@ -1,0 +1,5 @@
+relationship 5b6179ce-cf06-4dea-9b8f-cac4107f5e9d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmployee.DepartmentStartDate
+	toColumn: LocalDateTable_6b81b938-7c54-4b1a-bb45-322a490c3c6e.Date
+

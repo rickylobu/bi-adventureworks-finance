@@ -1,0 +1,227 @@
+table DimEmployee
+	lineageTag: 218520ac-7078-4053-acbe-5bb8e31393a1
+
+	column EmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: e9ad266b-91a6-4217-9d10-003cd82cec15
+		summarizeBy: count
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentEmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: c6fc57e9-7209-4b17-a909-e2442512fae2
+		summarizeBy: count
+		sourceColumn: ParentEmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeName
+		dataType: string
+		lineageTag: aa033029-722f-45ec-a469-9457420552fa
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 1ac3b756-f3c0-4969-9233-11e54b5122e9
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: 7e7cf6f2-9929-4534-8b80-38d0b12d7e8a
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobTitle
+		dataType: string
+		lineageTag: 13d5f7df-2e42-4533-8a16-4829c9692eed
+		summarizeBy: none
+		sourceColumn: JobTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrganizationNode
+		dataType: string
+		lineageTag: 4e493401-8a5c-46f2-ad5a-8c024aed48cf
+		summarizeBy: none
+		sourceColumn: OrganizationNode
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrganizationLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: c76f5803-8808-4191-a9e5-5efaa93d0351
+		summarizeBy: sum
+		sourceColumn: OrganizationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: int64
+		formatString: 0
+		lineageTag: b5cf003a-df3a-4f95-bc2c-c74510f0bcd8
+		summarizeBy: count
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: acb36661-b4c0-4858-b83c-905b7be673f6
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 24149919-7d03-413e-bcb2-c30c64b554ea
+		summarizeBy: none
+		sourceColumn: DepartmentStartDate
+
+		variation Variation
+			isDefault
+			relationship: 5b6179ce-cf06-4dea-9b8f-cac4107f5e9d
+			defaultHierarchy: LocalDateTable_6b81b938-7c54-4b1a-bb45-322a490c3c6e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerEmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 534fc1a4-854b-4502-a9a5-84c2f8e9ec47
+		summarizeBy: count
+		sourceColumn: ManagerEmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerName
+		dataType: string
+		lineageTag: 85027b82-4309-4af0-92e4-ad90b121a894
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerJobTitle
+		dataType: string
+		lineageTag: 02f26a0b-c776-476e-ab13-c943a1ad3062
+		summarizeBy: none
+		sourceColumn: ManagerJobTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsManager
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b6bcc265-7e39-4ef8-a0a6-2ebcdf2e27b9
+		summarizeBy: none
+		sourceColumn: IsManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalManagerEmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3106fdcb-4810-40f1-a48e-b5b31bd5f662
+		summarizeBy: count
+		sourceColumn: OriginalManagerEmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1bae29b8-d2d9-4e71-a467-a84df8612583
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsRealEmployee =
+			
+			DimEmployee[EmployeeID] <> 0
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 748eef1c-a708-466d-9c89-fea3be3d13fe
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerRelationshipType = ```
+			
+			SWITCH(
+			    TRUE(),
+			
+			    DimEmployee[EmployeeID] = 0,
+			        "Artificial Root",
+			
+			    DimEmployee[ParentEmployeeID] = 0,
+			        "CEO",
+			
+			    ISBLANK(
+			        DimEmployee[OriginalManagerEmployeeID]
+			    ),
+			        "Reassigned to CEO",
+			
+			    "Original Relationship"
+			)
+			
+			```
+		lineageTag: 760dac21-8c73-4fa0-963a-4d0bbbae4e5a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeePath =
+			
+			PATH(
+			    DimEmployee[EmployeeID],
+			    DimEmployee[ParentEmployeeID]
+			)
+		lineageTag: ad70627c-70b2-470d-af1d-430fa260b143
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarchyDepth =
+			
+			PATHLENGTH(
+			    DimEmployee[EmployeePath]
+			) - 1
+		formatString: 0
+		lineageTag: bdac8f4d-6d13-4675-884a-8f6c79f1e1da
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column NameJobTitle = COALESCE(DimEmployee[FirstName], "") & " " &COALESCE(DimEmployee[LastName], "") & " - " & COALESCE(DimEmployee[JobTitle], "")
+		lineageTag: ce1173e8-57c6-4bbc-a809-5ccefe128821
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEmployee = m
+		mode: import
+		source =
+				let
+				  Origen = Sql.Databases("(localdb)\MSSQLLocalDB"),
+				  #"Navegación 1" = Origen{[Name = "AdventureWorks2025"]}[Data],
+				  #"Navegación 2" = #"Navegación 1"{[Schema = "HumanResources", Item = "vEmployeeOrganizationChart"]}[Data]
+				in
+				  #"Navegación 2"
+
+	annotation PBI_ResultType = Table
+
