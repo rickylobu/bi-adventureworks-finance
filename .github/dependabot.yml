@@ -10,3 +10,8 @@ updates:
     target-branch: develop
     schedule:
       interval: monthly
+  - package-ecosystem: npm
+    directory: /site
+    target-branch: develop
+    schedule:
+      interval: monthly
