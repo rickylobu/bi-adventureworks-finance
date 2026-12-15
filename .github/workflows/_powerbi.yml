@@ -1,0 +1,100 @@
+name: Power BI validation
+
+# Reusable: runs Best Practice Analyzer on semantic models and Fab Inspector
+# on reports. Override the default rules with <directory>/Rules-Model.json
+# and <directory>/Rules-Report.json.
+on:
+  workflow_call:
+    inputs:
+      directory:
+        type: string
+        default: powerbi
+      tabular-editor-version:
+        type: string
+        default: "2.29.0"
+      model-rules-ref:
+        description: Commit of microsoft/Analysis-Services that provides BPARules.json.
+        type: string
+        default: d3ccb5032c9029b097276b88412f7b61df6e73b8
+      inspector-version:
+        type: string
+        default: v4.1.0
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Model and report rules
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PBI_DIR: ${{ inputs.directory }}
+      TE_VERSION: ${{ inputs.tabular-editor-version }}
+      RULES_REF: ${{ inputs.model-rules-ref }}
+      INSPECTOR_VERSION: ${{ inputs.inspector-version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Analyze semantic models
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $models = @(Get-ChildItem $env:PBI_DIR -Recurse -Directory -Filter *.SemanticModel)
+          if ($models.Count -eq 0) { Write-Host 'No semantic models found.'; exit 0 }
+
+          $tools = Join-Path $env:RUNNER_TEMP 'tabular-editor'
+          Invoke-WebRequest "https://github.com/TabularEditor/TabularEditor/releases/download/$($env:TE_VERSION)/TabularEditor.Portable.zip" -OutFile "$tools.zip"
+          Expand-Archive "$tools.zip" $tools
+
+          $rules = Join-Path $env:GITHUB_WORKSPACE "$($env:PBI_DIR)/Rules-Model.json"
+          if (-not (Test-Path $rules)) {
+            $rules = Join-Path $env:RUNNER_TEMP 'BPARules.json'
+            Invoke-WebRequest "https://raw.githubusercontent.com/microsoft/Analysis-Services/$($env:RULES_REF)/BestPracticeRules/BPARules.json" -OutFile $rules
+          }
+
+          $failed = $false
+          foreach ($model in $models) {
+            $path = Join-Path $model.FullName 'definition'
+            if (-not (Test-Path $path)) { $path = Join-Path $model.FullName 'model.bim' }
+            Write-Host "Analyzing $($model.Name)"
+            $process = Start-Process -FilePath (Join-Path $tools 'TabularEditor.exe') -Wait -NoNewWindow -PassThru `
+              -ArgumentList "`"$path`" -A `"$rules`" -G"
+            if ($process.ExitCode -ne 0) {
+              Write-Host "::error::Best Practice Analyzer failed for $($model.Name)."
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Inspect reports
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $reports = @(Get-ChildItem $env:PBI_DIR -Recurse -Directory -Filter *.Report)
+          if ($reports.Count -eq 0) { Write-Host 'No reports found.'; exit 0 }
+
+          $tools = Join-Path $env:RUNNER_TEMP 'fab-inspector'
+          Invoke-WebRequest "https://github.com/NatVanG/fab-inspector/releases/download/$($env:INSPECTOR_VERSION)/win-x64-FabInspCLI.zip" -OutFile "$tools.zip"
+          Expand-Archive "$tools.zip" $tools
+          $inspector = Join-Path $tools 'win-x64/FabInspCLI/fab-inspector.exe'
+
+          $rules = Join-Path $env:GITHUB_WORKSPACE "$($env:PBI_DIR)/Rules-Report.json"
+          if (-not (Test-Path $rules)) {
+            $rules = Join-Path $env:RUNNER_TEMP 'Base-rules.json'
+            Invoke-WebRequest "https://raw.githubusercontent.com/NatVanG/fab-inspector/$($env:INSPECTOR_VERSION)/Rules/Base-rules.json" -OutFile $rules
+          }
+
+          $failed = $false
+          foreach ($report in $reports) {
+            Write-Host "Inspecting $($report.Name)"
+            & $inspector -fabricitem $report.FullName -rules $rules -formats GitHub
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "::error::Fab Inspector failed for $($report.Name)."
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }

@@ -1,0 +1,112 @@
+name: SQL validation
+
+# Reusable: lints T-SQL, restores a sample database into a throwaway
+# SQL Server container and runs ddl -> transformations -> tests.
+on:
+  workflow_call:
+    inputs:
+      sql-directory:
+        type: string
+        default: sql
+      database-name:
+        type: string
+        default: AdventureWorks2025
+      backup-url:
+        description: Database backup to restore. Empty creates a blank database.
+        type: string
+        default: https://github.com/Microsoft/sql-server-samples/releases/download/adventureworks/AdventureWorks2025.bak
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Lint, restore and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SQL_DIR: ${{ inputs.sql-directory }}
+      DB: ${{ inputs.database-name }}
+      BACKUP_URL: ${{ inputs.backup-url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install sqlfluff==4.6.0
+      - name: Lint T-SQL
+        run: sqlfluff lint "$SQL_DIR" --format github-annotation-native --annotation-level failure
+
+      - name: Cache database backup
+        if: inputs.backup-url != ''
+        id: backup
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/source.bak
+          key: sql-backup-${{ inputs.backup-url }}
+      - name: Download database backup
+        if: inputs.backup-url != '' && steps.backup.outputs.cache-hit != 'true'
+        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/source.bak" "$BACKUP_URL"
+
+      - name: Start SQL Server
+        shell: bash
+        run: |
+          password="$(openssl rand -hex 16)Aa1!"
+          echo "::add-mask::$password"
+          echo "SQLCMDPASSWORD=$password" >> "$GITHUB_ENV"
+          docker run -d --name mssql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$password" \
+            mcr.microsoft.com/mssql/server:2025-latest
+          for _ in $(seq 1 60); do
+            if docker exec -e SQLCMDPASSWORD="$password" mssql /opt/mssql-tools18/bin/sqlcmd \
+              -C -b -S localhost -U sa -Q "SELECT 1" >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs mssql
+          echo "::error::SQL Server did not become ready."
+          exit 1
+
+      - name: Prepare database
+        shell: bash
+        run: |
+          sql() { docker exec -e SQLCMDPASSWORD mssql /opt/mssql-tools18/bin/sqlcmd -C -b -I -S localhost -U sa "$@"; }
+          if [[ -z "$BACKUP_URL" ]]; then
+            sql -Q "CREATE DATABASE [$DB];"
+            exit 0
+          fi
+          docker exec mssql mkdir -p /var/opt/mssql/backup
+          docker cp "$RUNNER_TEMP/source.bak" mssql:/var/opt/mssql/backup/source.bak
+          listing=$(sql -h -1 -W -s '|' -Q \
+            "SET NOCOUNT ON; RESTORE FILELISTONLY FROM DISK = N'/var/opt/mssql/backup/source.bak';")
+          moves=""
+          index=0
+          while IFS='|' read -r logical _ type _; do
+            [[ "$type" == "D" || "$type" == "L" ]] || continue
+            extension=mdf
+            [[ "$type" == "L" ]] && extension=ldf
+            moves+=", MOVE N'$logical' TO N'/var/opt/mssql/data/${DB}_${index}.$extension'"
+            index=$((index + 1))
+          done <<< "$listing"
+          sql -Q "RESTORE DATABASE [$DB] FROM DISK = N'/var/opt/mssql/backup/source.bak' WITH REPLACE$moves;"
+
+      - name: Run ddl, transformations and tests
+        shell: bash
+        run: |
+          docker cp "$SQL_DIR" mssql:/tmp/sql
+          for folder in ddl transformations tests; do
+            [[ -d "$SQL_DIR/$folder" ]] || continue
+            while IFS= read -r file; do
+              relative=${file#"$SQL_DIR"/}
+              echo "::group::$file"
+              if ! output=$(docker exec -e SQLCMDPASSWORD mssql /opt/mssql-tools18/bin/sqlcmd \
+                -C -b -I -S localhost -U sa -d "$DB" -i "/tmp/sql/$relative" 2>&1); then
+                echo "$output"
+                echo "::endgroup::"
+                echo "::error file=$file::$(echo "$output" | tail -n 4 | tr '\n' ' ')"
+                exit 1
+              fi
+              echo "$output"
+              echo "::endgroup::"
+            done < <(find "$SQL_DIR/$folder" -type f -name '*.sql' | LC_ALL=C sort)
+          done

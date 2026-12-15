@@ -49,12 +49,11 @@ An end-to-end Business Intelligence portfolio built with the **AdventureWorks202
 
 ## Data source
 
-The project uses Microsoft's public [AdventureWorks2025](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) sample database. 
+The project uses Microsoft's public [AdventureWorks2025](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) sample database.
 
 ## Technical findings
 
 - [ADR-001: Organization-chart root and department-filter behavior](docs/decisions/0001-organizational-chart-root-and-filtering.md)
-
 
 ## License
 
