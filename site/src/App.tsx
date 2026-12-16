@@ -1,8 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { content, dataSourceUrl, repositoryUrl, type Language } from "./content";
 import { screenshots, snippets, videos } from "./media";
 
 const storageKey = "portfolio-language";
+
+/** Links to other pages open in a new tab; in-page anchors stay in place. */
+function Link({ href, newTabLabel, children }: { href: string; newTabLabel: string; children: ReactNode }) {
+  if (!/^https?:/.test(href)) return <a href={href}>{children}</a>;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span className="visually-hidden"> ({newTabLabel})</span>
+    </a>
+  );
+}
 
 function initialLanguage(): Language {
   try {
@@ -17,6 +28,7 @@ function initialLanguage(): Language {
 export function App() {
   const [language, setLanguage] = useState<Language>(initialLanguage);
   const text = content[language];
+  const newTab = text.newTab;
   const hasReport = __EMBED_URL__ !== "";
 
   useEffect(() => {
@@ -67,7 +79,9 @@ export function App() {
                 <h3>{stage.name}</h3>
                 <p className="status">{stage.ready ? text.available : text.inProgress}</p>
                 <p>{stage.text}</p>
-                <a href={stage.href}>{stage.link}</a>
+                <Link href={stage.href} newTabLabel={newTab}>
+                  {stage.link}
+                </Link>
               </li>
             ))}
           </ol>
@@ -87,15 +101,17 @@ export function App() {
                 allowFullScreen
               />
               <p>
-                <a href={__EMBED_URL__} target="_blank" rel="noreferrer">
+                <Link href={__EMBED_URL__} newTabLabel={newTab}>
                   {text.openReport}
-                </a>
+                </Link>
               </p>
             </>
           ) : (
             <div className="empty">
               <p>{text.noReport}</p>
-              <a href={repositoryUrl}>{text.followWork}</a>
+              <Link href={repositoryUrl} newTabLabel={newTab}>
+                {text.followWork}
+              </Link>
             </div>
           )}
         </section>
@@ -106,8 +122,8 @@ export function App() {
             <div className="gallery">
               {screenshots.map((image) => (
                 <figure key={image.path}>
-                  <a href={image.value}>
-                    <img src={image.value} alt={image.title} loading="lazy" />
+                  <a href={image.value} target="_blank" rel="noopener noreferrer">
+                    <img src={image.value} alt={`${image.title} (${newTab})`} loading="lazy" />
                   </a>
                   <figcaption>{image.title}</figcaption>
                 </figure>
@@ -149,9 +165,9 @@ export function App() {
           <ul className="decisions">
             {text.decisionList.map((decision) => (
               <li key={decision.file}>
-                <a href={`${repositoryUrl}/blob/main/docs/decisions/${decision.file}`}>
+                <Link href={`${repositoryUrl}/blob/main/docs/decisions/${decision.file}`} newTabLabel={newTab}>
                   {decision.title}
-                </a>
+                </Link>
                 <p>{decision.text}</p>
               </li>
             ))}
@@ -160,9 +176,13 @@ export function App() {
       </main>
 
       <footer className="wrap">
-        <a href={repositoryUrl}>{text.source}</a>
+        <Link href={repositoryUrl} newTabLabel={newTab}>
+          {text.source}
+        </Link>
         {(__EVIDENCE__.model > 0 || __EVIDENCE__.report > 0) && (
-          <a href={`${repositoryUrl}/releases`}>{text.download}</a>
+          <Link href={`${repositoryUrl}/releases`} newTabLabel={newTab}>
+            {text.download}
+          </Link>
         )}
       </footer>
     </>
