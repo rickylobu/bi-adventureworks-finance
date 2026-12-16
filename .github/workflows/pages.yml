@@ -21,6 +21,7 @@ jobs:
     with:
       embed-url: ${{ vars.PBI_EMBED_URL }}
       upload-pages-artifact: true
+      warn-if-embed-empty: true
 
   deploy:
     name: Deploy

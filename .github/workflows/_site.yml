@@ -18,6 +18,10 @@ on:
       upload-pages-artifact:
         type: boolean
         default: false
+      warn-if-embed-empty:
+        description: Warn when no embed URL reaches the build (used by the deploy).
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +39,16 @@ jobs:
           cache-dependency-path: ${{ inputs.directory }}/package-lock.json
       - run: npm ci
         working-directory: ${{ inputs.directory }}
+      - name: Report embed configuration
+        env:
+          EMBED_URL: ${{ inputs.embed-url }}
+          WARN_IF_EMPTY: ${{ inputs.warn-if-embed-empty }}
+        run: |
+          if [[ -n "$EMBED_URL" ]]; then
+            echo "::notice::The live report embed is configured."
+          elif [[ "$WARN_IF_EMPTY" == "true" ]]; then
+            echo "::warning::PBI_EMBED_URL is empty, so the site shows the fallback view. Set it as a repository variable (not a secret, not an environment variable) and run Deploy site again."
+          fi
       - run: npm run build
         working-directory: ${{ inputs.directory }}
         env:

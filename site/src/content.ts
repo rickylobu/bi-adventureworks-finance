@@ -37,6 +37,7 @@ const en = {
   reportTitle: "Report",
   reportFrame: "Interactive Power BI report",
   openReport: "Open the report in a new tab",
+  newTab: "opens in a new tab",
   noReport:
     "The live report is not published yet. The work in progress is in the repository.",
   followWork: "Follow the work on GitHub",
@@ -93,6 +94,7 @@ const es: typeof en = {
   reportTitle: "Reporte",
   reportFrame: "Reporte interactivo de Power BI",
   openReport: "Abrir el reporte en otra pestaña",
+  newTab: "se abre en otra pestaña",
   noReport:
     "El reporte en vivo todavía no está publicado. El avance está en el repositorio.",
   followWork: "Seguir el avance en GitHub",
