@@ -59,6 +59,7 @@ jobs:
           done < <(git ls-files -z)
           exit "$status"
       - name: Require Power Query parameters for SQL Server connections
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           if git grep -nE 'Sql\.Databases?\([[:space:]]*"' -- '*.tmdl' '*.bim' '*.pq'; then
@@ -73,10 +74,12 @@ jobs:
       - uses: actions/checkout@v7
       - uses: DavidAnson/markdownlint-cli2-action@v25
       - name: Check relative links and anchors
+        if: ${{ !cancelled() }}
         uses: lycheeverse/lychee-action@v2
         with:
           args: --offline --include-fragments --no-progress './**/*.md'
       - name: Check external links (informational)
+        if: ${{ !cancelled() }}
         uses: lycheeverse/lychee-action@v2
         with:
           args: --no-progress './**/*.md'
@@ -101,6 +104,7 @@ jobs:
       - run: pip install ruff==0.17.7 nbmake==1.5.5 pytest==9.2.0
       - run: ruff check python
       - name: Execute notebooks
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           if [[ -z "$(git ls-files -- 'python/*.ipynb')" ]]; then

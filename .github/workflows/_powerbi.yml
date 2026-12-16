@@ -1,7 +1,7 @@
 name: Power BI validation
 
 # Reusable: runs Best Practice Analyzer on semantic models and Fab Inspector
-# on reports. Override the default rules with <directory>/Rules-Model.json
+# on reports, as independent jobs. Override the default rules with <directory>/Rules-Model.json
 # and <directory>/Rules-Report.json.
 on:
   workflow_call:
@@ -24,20 +24,16 @@ permissions:
   contents: read
 
 jobs:
-  validate:
-    name: Model and report rules
+  model:
+    name: Model rules
     runs-on: windows-latest
     timeout-minutes: 20
     env:
       PBI_DIR: ${{ inputs.directory }}
       TE_VERSION: ${{ inputs.tabular-editor-version }}
       RULES_REF: ${{ inputs.model-rules-ref }}
-      INSPECTOR_VERSION: ${{ inputs.inspector-version }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.x
 
       - name: Analyze semantic models
         shell: pwsh
@@ -69,6 +65,19 @@ jobs:
             }
           }
           if ($failed) { exit 1 }
+
+  report:
+    name: Report rules
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PBI_DIR: ${{ inputs.directory }}
+      INSPECTOR_VERSION: ${{ inputs.inspector-version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
 
       - name: Inspect reports
         shell: pwsh
