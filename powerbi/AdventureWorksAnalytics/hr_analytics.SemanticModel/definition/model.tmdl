@@ -1,0 +1,22 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimEmployee"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimEmployee
+ref table DateTableTemplate_7a29aaff-ed48-4c01-a25b-b9520941a0a2
+ref table LocalDateTable_6b81b938-7c54-4b1a-bb45-322a490c3c6e
+ref table _Measures
+
+ref cultureInfo es-MX
+
