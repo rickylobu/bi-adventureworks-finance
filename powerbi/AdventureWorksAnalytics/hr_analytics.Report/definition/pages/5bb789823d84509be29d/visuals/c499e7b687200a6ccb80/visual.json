@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "c499e7b687200a6ccb80",
   "position": {
-    "x": 666.66666666666674,
+    "x": 667.21064036464168,
     "y": 0,
     "z": 4000,
-    "height": 936.66666666666674,
-    "width": 866.66666666666674,
+    "height": 961.0281700665023,
+    "width": 866.14959276694321,
     "tabOrder": 4000
   },
   "visual": {
@@ -210,5 +210,154 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "54cec41e736774c00952",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "NameJobTitle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "292d878f1b754e5ea204",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "IsManager"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "722cbeabcdb24a53e570",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "Department"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a3b7602f0c708828e352",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Employees"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c7a68b1396c204b594d9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "ManagerJobTitle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "59ed856904001747905c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "ManagerName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "201ae08f9841078d7dda",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "ManagerRelationshipType"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b56a592570c0a1bcabd0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "IsActive"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ba8146dfb7b50d44b955",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "OrganizationNode"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e6defbd7c6e67a00cc5b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimEmployee"
+                  }
+                },
+                "Property": "OrganizationLevel"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

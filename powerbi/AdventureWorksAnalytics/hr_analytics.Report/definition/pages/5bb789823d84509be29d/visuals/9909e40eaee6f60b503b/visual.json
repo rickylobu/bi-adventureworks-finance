@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "9909e40eaee6f60b503b",
   "position": {
-    "x": 30,
+    "x": 30.605992677277143,
     "y": 0,
     "z": 0,
-    "height": 936.66666666666674,
-    "width": 636.66666666666674,
+    "height": 961.0281700665023,
+    "width": 636.6046476873646,
     "tabOrder": 0
   },
   "visual": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "DimEmployee.JobTitle",
               "nativeQueryRef": "JobTitle",
-              "active": true
+              "active": false
             }
           ]
         },
@@ -131,20 +131,7 @@
             "isPinned": true
           }
         ],
-        "root": {
-          "children": [
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Purchasing'"
-                  }
-                }
-              ],
-              "isToggled": true
-            }
-          ]
-        }
+        "root": {}
       }
     ],
     "objects": {
@@ -294,5 +281,65 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "75405e86b28a95d7c737",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "Department"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c8dcf32db9a336839e01",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "JobTitle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e736fff1c471b2acce3c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Employees"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "50d8500dc00212ea5552",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Active Employees"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

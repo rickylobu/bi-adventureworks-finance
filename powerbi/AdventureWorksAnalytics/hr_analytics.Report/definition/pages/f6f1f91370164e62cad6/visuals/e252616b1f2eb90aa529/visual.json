@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "e252616b1f2eb90aa529",
   "position": {
-    "x": 10,
+    "x": 9.1817978031831426,
     "y": 0,
     "z": 0,
-    "height": 723.33333333333337,
-    "width": 1136.6666666666667,
+    "height": 936.54337592468062,
+    "width": 1138.5429275947097,
     "tabOrder": 0
   },
   "visual": {
@@ -49,9 +49,6 @@
               "nativeQueryRef": "NameJobTitle"
             }
           ]
-        },
-        "Tooltips": {
-          "projections": []
         },
         "Y": {
           "projections": [
@@ -268,5 +265,51 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b240e5123c3ab97852a9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "Department"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b4a9609e0e02bea8d3a3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimEmployee"
+              }
+            },
+            "Property": "NameJobTitle"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6f4c2571d6202bce81cb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Employees"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

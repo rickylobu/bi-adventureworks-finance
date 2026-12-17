@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "c155503797331b02e9d3",
   "displayName": "Production",
   "displayOption": "FitToPage",
@@ -24,7 +24,7 @@
           "Version": 2,
           "From": [
             {
-              "Name": "h",
+              "Name": "d",
               "Entity": "DimEmployee",
               "Type": 0
             }
@@ -40,7 +40,7 @@
                           "Column": {
                             "Expression": {
                               "SourceRef": {
-                                "Source": "h"
+                                "Source": "d"
                               }
                             },
                             "Property": "Department"
@@ -51,21 +51,7 @@
                         [
                           {
                             "Literal": {
-                              "Value": "'Document Control'"
-                            }
-                          }
-                        ],
-                        [
-                          {
-                            "Literal": {
                               "Value": "'Engineering'"
-                            }
-                          }
-                        ],
-                        [
-                          {
-                            "Literal": {
-                              "Value": "'Facilities and Maintenance'"
                             }
                           }
                         ],
@@ -121,7 +107,7 @@
                         [
                           {
                             "Literal": {
-                              "Value": "'Quality Assurance'"
+                              "Value": "'Tool Design'"
                             }
                           }
                         ]
