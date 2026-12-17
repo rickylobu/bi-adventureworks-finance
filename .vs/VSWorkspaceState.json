@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\powerbi",
+    "\\powerbi\\AdventureWorksAnalytics",
+    "\\powerbi\\AdventureWorksAnalytics\\hr_analytics.Report",
+    "\\powerbi\\AdventureWorksAnalytics\\hr_analytics.SemanticModel",
+    "\\powerbi\\AdventureWorksAnalytics\\hr_analytics.SemanticModel\\.pbi",
+    "\\site"
+  ],
+  "SelectedNode": "\\site\\.env.example",
+  "PreviewInSolutionExplorer": false
+}
